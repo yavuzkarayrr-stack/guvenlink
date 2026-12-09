@@ -69,6 +69,7 @@ const BENCHMARK_CASES = [
 ];
 
 let useRemoteApi = false;
+let lastWebReport = null;
 
 async function detectApi() {
   try {
@@ -165,6 +166,17 @@ function renderReport(report) {
   // Aksiyonlar
   const actList = document.getElementById("actionsList");
   actList.innerHTML = report.recommended_actions.map((a) => `<li>${escapeHtml(a)}</li>`).join("");
+
+  // USOM İhbar Kutusu (Risk >= 30 ise göster)
+  lastWebReport = report;
+  const reportBox = document.getElementById("reportBox");
+  const reportStatus = document.getElementById("reportStatus");
+  if (report.risk_score >= 30) {
+    reportBox.classList.remove("hidden");
+    reportStatus.textContent = "Zararlı URL ve KVKK-maskeli özet panoya kopyalanır, resmi USOM ihbar ekranı açılır.";
+  } else {
+    reportBox.classList.add("hidden");
+  }
 }
 
 function runBenchmark() {
@@ -250,5 +262,21 @@ document.getElementById("clearBtn").addEventListener("click", () => {
 });
 
 document.getElementById("runBenchBtn").addEventListener("click", runBenchmark);
+
+document.getElementById("webUsomBtn").addEventListener("click", () => {
+  if (!lastWebReport) return;
+  const urls = (lastWebReport.url_results || []).map((u) => u.url).join(", ");
+  const payload =
+    `GüvenLink Oltalama İhbarı\n` +
+    (urls ? `Şüpheli URL: ${urls}\n` : "") +
+    `Risk Skoru: ${lastWebReport.risk_score}/100 (${lastWebReport.risk_level})\n` +
+    `KVKK-Maskeli Özet: ${lastWebReport.summary}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).catch(() => {});
+  }
+  document.getElementById("reportStatus").textContent =
+    "İhbar bilgileri panoya kopyalandı — resmi USOM ihbar sayfası yeni sekmede açıldı.";
+  window.open("https://www.usom.gov.tr/ihbar", "_blank", "noopener,noreferrer");
+});
 
 detectApi();

@@ -1,9 +1,25 @@
+let lastReportPayload = "";
+
 function renderPopup(report) {
   const scoreEl = document.getElementById("scoreVal");
   scoreEl.textContent = report.risk_score;
   scoreEl.className = "score " + report.risk_code;
   document.getElementById("riskTitle").textContent = report.risk_level;
   document.getElementById("riskSummary").textContent = report.summary;
+
+  const reportBtn = document.getElementById("usomReportBtn");
+  if (report.risk_score >= 30) {
+    const firstUrl = (report.url_results && report.url_results[0] && report.url_results[0].url) || "";
+    lastReportPayload =
+      `GüvenLink Oltalama İhbarı\n` +
+      (firstUrl ? `Şüpheli URL: ${firstUrl}\n` : "") +
+      `Risk Skoru: ${report.risk_score}/100 (${report.risk_level})\n` +
+      `Özet: ${report.summary}`;
+    reportBtn.style.display = "block";
+    reportBtn.textContent = "USOM'a İhbar Et (Adresi Kopyala & Aç)";
+  } else {
+    reportBtn.style.display = "none";
+  }
 
   const box = document.getElementById("findings");
   box.innerHTML = "";
@@ -43,5 +59,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const txt = document.getElementById("smsInput").value.trim();
     if (!txt) return;
     renderPopup(GuvenLinkEngine.analyzeSubmission({ text: txt }));
+  });
+
+  document.getElementById("usomReportBtn").addEventListener("click", () => {
+    if (navigator.clipboard && navigator.clipboard.writeText && lastReportPayload) {
+      navigator.clipboard.writeText(lastReportPayload).catch(() => {});
+    }
+    const btn = document.getElementById("usomReportBtn");
+    btn.textContent = "Bilgiler Kopyalandı → USOM Açılıyor...";
+    window.open("https://www.usom.gov.tr/ihbar", "_blank", "noopener,noreferrer");
   });
 });

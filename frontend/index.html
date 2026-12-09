@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GüvenLink — Türkçe Oltalama ve Sosyal Mühendislik Kalkanı</title>
+  <link rel="icon" type="image/png" href="icon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <div class="logo">G</div>
+        <img src="icon.png" alt="GüvenLink Logo" width="44" height="44" style="border-radius:10px;" />
         <div>
           <h1>GüvenLink</h1>
           <p>Türkçe Odaklı, KVKK Uyumlu Çok Katmanlı Oltalama (Phishing) Analiz Motoru</p>
@@ -93,6 +94,14 @@
         <div class="card">
           <h2>Önerilen Kullanıcı Aksiyonları</h2>
           <ul class="action-list" id="actionsList"></ul>
+          <div id="reportBox" class="hidden" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button class="btn-primary" id="webUsomBtn" style="background:linear-gradient(135deg,#ef4444,#b91c1c); color:#fff;">
+              USOM'a Resmi İhbar Et
+            </button>
+            <span id="reportStatus" style="font-size:0.82rem; color:var(--muted);">
+              Zararlı URL ve KVKK-maskeli özet panoya kopyalanır, resmi USOM ihbar ekranı açılır.
+            </span>
+          </div>
         </div>
       </div>
     </section>

@@ -57,6 +57,29 @@ class MaskRequest(BaseModel):
     text: str = Field(..., max_length=10000, description="KVKK maskelemesi yapılacak metin.")
 
 
+class PhishingReportRequest(BaseModel):
+    url: str = Field(..., max_length=2048, description="İhbar edilen şüpheli URL.")
+    risk_score: int = Field(..., ge=0, le=100, description="GüvenLink risk skoru.")
+    reason: Optional[str] = Field(default=None, max_length=500, description="Kısa bulgu özeti (kişisel veri içermez).")
+
+
+@app.post("/api/v1/report", tags=["İhbar"])
+def report_phishing_endpoint(payload: PhishingReportRequest):
+    """
+    Anonim oltalama ihbarı oluşturur (KVKK uyumlu: kişisel veri saklamaz)
+    ve resmi USOM ihbar bağlantısını döndürür.
+    """
+    safe_reason = mask_sensitive_data(payload.reason or "").masked_text
+    return {
+        "status": "received",
+        "reported_url": payload.url,
+        "risk_score": payload.risk_score,
+        "sanitized_reason": safe_reason,
+        "official_usom_portal": "https://www.usom.gov.tr/ihbar",
+        "personal_data_retained": False,
+    }
+
+
 @app.get("/api/v1/health", tags=["Sistem"])
 def health_check():
     return {

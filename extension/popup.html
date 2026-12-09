@@ -93,7 +93,10 @@
 </head>
 <body>
   <div class="head">
-    <span class="title">GüvenLink</span>
+    <span class="title" style="display:flex; align-items:center; gap:7px;">
+      <img src="icons/icon48.png" alt="GüvenLink" width="22" height="22" />
+      GüvenLink
+    </span>
     <span class="badge">KVKK Yerel Analiz</span>
   </div>
   <div class="url-box" id="currentUrl">Aktif sekme okunuyor...</div>
@@ -105,6 +108,9 @@
     </div>
   </div>
   <div id="findings"></div>
+  <button id="usomReportBtn" style="display:none; background:#ef4444; color:#fff; margin-bottom:8px;">
+    USOM'a İhbar Et (Adresi Kopyala &amp; Aç)
+  </button>
 
   <div style="margin-top:10px; border-top:1px solid #1e293b; padding-top:8px;">
     <div style="font-size:11px; color:#94a3b8;">Şüpheli SMS / E-posta Metni Test Et:</div>

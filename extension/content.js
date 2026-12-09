@@ -129,6 +129,10 @@
         background: #ffffff;
         color: #111827;
       }
+      .gl-report {
+        background: #fef08a;
+        color: #111827;
+      }
       .gl-close {
         background: rgba(0, 0, 0, 0.25);
         color: #ffffff;
@@ -144,11 +148,22 @@
         </div>
       </div>
       <div class="gl-actions">
+        <button class="gl-btn gl-report" id="glReportBtn">USOM'a İhbar Et</button>
         <button class="gl-btn gl-back" id="glBackBtn">Geri Dön</button>
         <button class="gl-btn gl-close" id="glCloseBtn">Kapat</button>
       </div>
     </div>
   `;
+
+  shadow.getElementById("glReportBtn").addEventListener("click", () => {
+    const reportPayload = `Şüpheli URL: ${targetUrlForAnalysis}\nGüvenLink Risk Skoru: ${finalScore}/100\nBulgu: ${topFinding}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(reportPayload).catch(() => {});
+    }
+    const btn = shadow.getElementById("glReportBtn");
+    btn.textContent = "Kopyalandı → USOM Açılıyor";
+    window.open("https://www.usom.gov.tr/ihbar", "_blank", "noopener,noreferrer");
+  });
 
   shadow.getElementById("glCloseBtn").addEventListener("click", () => {
     host.remove();
