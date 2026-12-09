@@ -1,11 +1,18 @@
 {
   "manifest_version": 3,
   "name": "GüvenLink — Türkçe Oltalama Kalkanı",
-  "version": "1.0.0",
-  "description": "Ziyaret ettiğiniz sayfaları ve şüpheli Türkçe SMS/e-posta metinlerini KVKK uyumlu yerel motorla anlık analiz eder.",
+  "version": "1.1.0",
+  "description": "Ziyaret ettiğiniz sayfaları ve şüpheli Türkçe SMS/e-posta metinlerini KVKK uyumlu yerel motorla anlık analiz eder; riskli sitelerde otomatik uyarı gösterir.",
   "permissions": ["activeTab"],
   "action": {
     "default_popup": "popup.html",
     "default_title": "GüvenLink ile Analiz Et"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["engine.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
 }
