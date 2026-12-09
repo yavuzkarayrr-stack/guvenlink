@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GüvenLink — Türkçe Oltalama ve Sosyal Mühendislik Kalkanı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">G</div>
+        <div>
+          <h1>GüvenLink</h1>
+          <p>Türkçe Odaklı, KVKK Uyumlu Çok Katmanlı Oltalama (Phishing) Analiz Motoru</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge green">KVKK: Sıfır Veri Saklama</span>
+        <span class="badge" id="modeBadge">Çalışma Modu: Yerel Motor</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="analyze">Canlı Analiz</button>
+      <button class="tab-btn" data-tab="benchmark">Test &amp; Kıyaslama Metrikleri</button>
+    </div>
+
+    <section id="tab-analyze">
+      <div class="card">
+        <h2>Şüpheli Bağlantı veya Mesaj Analizi</h2>
+        <p style="margin:0 0 8px; color:var(--muted); font-size:0.86rem;">
+          Girdiğiniz SMS/e-posta içindeki TC kimlik, IBAN, telefon ve kart bilgileri analizden önce otomatik maskelenir.
+        </p>
+
+        <div class="samples">
+          <button class="sample-btn" data-sample="hgs">Örnek 1: Sahte HGS / e-Devlet SMS</button>
+          <button class="sample-btn" data-sample="banka">Örnek 2: Sahte Banka Kart Bloke</button>
+          <button class="sample-btn" data-sample="kargo">Örnek 3: Sahte Kargo Adres Tuzağı</button>
+          <button class="sample-btn" data-sample="guvenli">Örnek 4: Resmi Güvenli Bildirim</button>
+        </div>
+
+        <label for="urlInput">Bağlantı (URL) — İsteğe bağlı</label>
+        <input type="text" id="urlInput" placeholder="Örn: https://edevlet-hgs-odeme.xyz/giris" />
+
+        <label for="textInput">SMS / E-posta / Mesaj Metni</label>
+        <textarea id="textInput" placeholder="Şüpheli SMS veya e-posta metnini buraya yapıştırın..."></textarea>
+
+        <div class="actions-row" style="margin-top:14px;">
+          <button class="btn-primary" id="analyzeBtn">Analiz Et</button>
+          <button class="btn-secondary" id="clearBtn">Temizle</button>
+        </div>
+      </div>
+
+      <div id="resultSection" class="hidden">
+        <div class="card">
+          <div class="result-grid">
+            <div class="score-box">
+              <div class="score-num" id="scoreNum">0</div>
+              <div class="score-label" id="riskLevel">-</div>
+              <div class="score-meta" id="scoreMeta">Güven: - | Süre: -</div>
+            </div>
+            <div>
+              <h2 style="margin-top:0;">Özet Değerlendirme</h2>
+              <p id="summaryText" style="margin:0 0 12px;"></p>
+              <div class="layer-bars">
+                <div class="bar-row">
+                  <span>URL &amp; Marka Katmanı</span>
+                  <div class="bar-track"><div class="bar-fill" id="barUrl" style="width:0%"></div></div>
+                  <strong id="valUrl">0</strong>
+                </div>
+                <div class="bar-row">
+                  <span>Türkçe NLP Katmanı</span>
+                  <div class="bar-track"><div class="bar-fill" id="barNlp" style="width:0%"></div></div>
+                  <strong id="valNlp">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="kvkkCard">
+          <h2>KVKK Veri Maskeleme Raporu</h2>
+          <div class="kvkk-box" id="kvkkBox"></div>
+        </div>
+
+        <div class="card">
+          <h2>Açıklanabilir Teknik Bulgular</h2>
+          <div id="findingsList"></div>
+        </div>
+
+        <div class="card">
+          <h2>Önerilen Kullanıcı Aksiyonları</h2>
+          <ul class="action-list" id="actionsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-benchmark" class="hidden">
+      <div class="card">
+        <h2>Otomatik Doğrulama Veri Seti (40 Türkçe Örnek)</h2>
+        <p style="margin:0 0 14px; color:var(--muted); font-size:0.88rem;">
+          20 gerçekçi Türkçe oltalama senaryosu (e-Devlet, HGS, banka, icra, kargo, punycode, typosquatting) ve
+          20 güvenli (benign) resmi/günlük mesaj üzerinde motorun canlı doğruluk ve yanlış alarm performansı:
+        </p>
+        <button class="btn-primary" id="runBenchBtn">Kıyaslama Testini Çalıştır</button>
+      </div>
+
+      <div id="benchResults" class="hidden">
+        <div class="metrics-grid" id="metricsGrid"></div>
+        <div class="card" style="overflow-x:auto;">
+          <h2>Örnek Bazlı Test Sonuçları</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Senaryo</th>
+                <th>Gerçek</th>
+                <th>Tahmin</th>
+                <th>Skor</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody id="benchTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      GüvenLink MVP v1.0 — Türkçe Odaklı Siber Güvenlik ve Dijital Güven Projesi
+    </footer>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
