@@ -76,7 +76,7 @@ Model/algoritma görevi metin ve URL'deki oltalama olasılığını açıklanabi
 Sistem durumsuz (stateless) tasarlanmıştır; kullanıcı mesajları veritabanına yazılmaz. TCKN/Luhn/IBAN/telefon verileri analiz öncesi maskelenir. Ölçeklenebilirlik için FastAPI mikroservisleri konteyner (Docker) ile yatay ölçeklenebilir, tarayıcı eklentisi ise ilk katmanı doğrudan istemcide çalıştırarak sunucu maliyetini düşürür. Başlıca teknik risk olan saldırganların yeni kalıplar üretmesi riskine karşı modüler kural güncellemesi ve anonim geri bildirim döngüsü kurgulanmıştır.
 
 **Kod Deposu ve Dokümantasyon:**
-- GitHub Deposu: `https://github.com/[GitHub-Kullanici-Adiniz]/guvenlink`
+- GitHub Deposu: `https://github.com/yavuzkarayrr-stack/guvenlink`
 - API Dokümantasyonu: FastAPI Swagger (`/docs`), Mimari Şema ve Kurulum Rehberi: `README.md`
 
 ---
