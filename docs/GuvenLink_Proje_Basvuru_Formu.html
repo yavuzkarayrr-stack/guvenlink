@@ -237,7 +237,7 @@
             <li>Türkçe Sosyal Mühendislik Motoru (<span class="code">nlp_analyzer.py</span>): Türkçe karakter normalizasyonu ile aciliyet, hukuki/icra tehdidi, şifre/kart talebi, kargo/HGS tuzağı, sahte ödül/iade, kurum adı kullanımı ve bağlantı yönlendirmesi olmak üzere 7 kategoriyi ağırlıklı olarak puanlar.</li>
             <li>Karar Motoru (<span class="code">engine.py</span>): İki katmanın sonucunu birleştirerek 0–100 risk skoru, güven düzeyi, anlaşılır Türkçe gerekçe ve aksiyon listesi üretir.</li>
           </ul>
-          <p><strong>Teknolojiler:</strong> Arka uçta Python 3.10+ ve FastAPI (otomatik Swagger <span class="code">/docs</span>), ön yüzde HTML/CSS/JavaScript (sunucu olmadan da çalışabilen <span class="code">engine.js</span>), eklenti tarafında Chrome/Edge Manifest V3 (<span class="code">content.js</span>, <span class="code">popup.js</span>) kullanılmıştır. Sonraki aşamada canlı WHOIS/SSL kontrolü, USOM açık veri listesi bağlantısı ve hafif bir Türkçe dil modeli eklenecektir.</p>
+          <p><strong>Teknolojiler:</strong> Arka uçta Python 3.10+ ve FastAPI (otomatik Swagger <span class="code">/docs</span>), ön yüzde HTML/CSS/JavaScript (sunucu olmadan da çalışabilen <span class="code">engine.js</span>), eklenti tarafında Chrome/Edge Manifest V3 (<span class="code">content.js</span>, <span class="code">popup.js</span>) kullanılmıştır. Canlı tehdit istihbaratı katmanında (<span class="code">threat_intel.py</span>) resmi USOM zararlı alan adı listesi senkronizasyonu, RDAP protokolüyle alan adı yaşı kontrolü ve SSL/TLS sertifika doğrulaması standart Python kütüphaneleriyle eklenmiştir. Sonraki aşamada ince ayarlı hafif bir Türkçe dil modeli entegre edilecektir.</p>
           <p><strong>İnsan Kontrolü ve Hatalı Çıktı Yönetimi:</strong> Yanlış alarm riskini düşürmek için resmi kurum alan adı beyaz listesi ve kural tabanlı yapısal kontroller temel alınmıştır. Orta riskli (30–59) durumlarda sistem kesin karar vermek yerine <span class="code">human_review_required: true</span> bayrağı üreterek kullanıcıyı ilgili kurumun resmi uygulamasından kontrol etmeye yönlendirir.</p>
           <p><strong>KVKK, Güvenlik ve Ölçeklenebilirlik:</strong> Sistem kullanıcı metinlerini herhangi bir veritabanında saklamaz ve kişisel verileri analizden önce maskeler. Tarayıcı eklentisi ilk katmanı doğrudan kullanıcının cihazında çalıştırdığı için sunucu yükü ve maliyeti düşüktür. Saldırganların yeni kalıplar üretmesi riskine karşı kurallar ve test veri seti kolayca güncellenebilir yapıda tasarlanmıştır.</p>
           <p><strong>Kod Deposu ve Dokümantasyon:</strong> GitHub: <a href="https://github.com/yavuzkarayrr-stack/guvenlink">https://github.com/yavuzkarayrr-stack/guvenlink</a> (API dokümantasyonu: FastAPI <span class="code">/docs</span>, mimari şema ve kurulum: <span class="code">README.md</span>).</p>
@@ -285,11 +285,12 @@
             <li>TCKN, Luhn kart kontrolü, IBAN, telefon ve e-posta maskeleme modülü,</li>
             <li>25'ten fazla yerel kurum ve banka için URL, typosquatting ve punycode analiz motoru,</li>
             <li>7 kategorili Türkçe sosyal mühendislik metin analiz motoru ve skorlama katmanı,</li>
-            <li>FastAPI REST API (<span class="code">/api/v1/analyze</span>, <span class="code">/api/v1/mask</span>, <span class="code">/api/v1/report</span>, <span class="code">/api/v1/health</span>, <span class="code">/docs</span>),</li>
+            <li>FastAPI REST API (<span class="code">/api/v1/analyze</span>, <span class="code">/api/v1/mask</span>, <span class="code">/api/v1/report</span>, <span class="code">/api/v1/usom/sync</span>, <span class="code">/api/v1/intel/check</span>, <span class="code">/docs</span>),</li>
+            <li>Canlı USOM kara listesi, RDAP alan adı yaşı ve SSL/TLS sertifika doğrulama modülü (<span class="code">threat_intel.py</span>),</li>
             <li>Örnek senaryolar, USOM ihbar butonu ve canlı test sekmesi içeren web arayüzü,</li>
             <li>Riskli sitelerde eklentiye tıklamadan otomatik uyarı bandı ve USOM ihbarı sunan Chrome/Edge Manifest V3 eklentisi (<span class="code">v1.2.0</span>).</li>
           </ul>
-          <p>Sonraki aşamada canlı WHOIS/SSL sorgulama, USOM açık veri listesi senkronizasyonu ve ince ayarlı Türkçe dil modeli entegrasyonu eklenecektir.</p>
+          <p>Sonraki aşamada ince ayarlı Türkçe dil modeli entegrasyonu, QR kod (quishing) tarama ve ekran görüntüsünden metin okuma (OCR) eklenecektir.</p>
           <p><strong>Testler ve Başarı Kriterleri:</strong> 20 gerçekçi Türkçe oltalama senaryosu ve 20 güvenli örnekten oluşan 40 örneklik etiketli test seti (<span class="code">dataset.json</span>) ile birim testleri (<span class="code">test_engine.py</span>) hazırlanmıştır. Web arayüzündeki kıyaslama sekmesinden bu test seti canlı çalıştırılabilmektedir. Hedeflenen metrikler: Doğruluk (Accuracy) MVP'de >= %90, pilot sonunda >= %95, yanlış alarm oranı (FPR) <= %5 ve ortalama analiz süresi yerel katmanda 50 ms altındadır. 30–50 gönüllü kullanıcı ve 2–3 KOBİ ile 4 haftalık kapalı deneme yapılması planlanmaktadır.</p>
         </td>
       </tr>
@@ -311,7 +312,7 @@
         <td class="answer-cell">
           <p><strong>Çalışma Planı (Ocak–Haziran 2027):</strong></p>
           <ul>
-            <li><strong>Ocak–Şubat 2027:</strong> Canlı WHOIS/SSL kontrolü, USOM açık veri listesi entegrasyonu ve etiketli Türkçe test setinin 300+ örneğe çıkarılması (Sorumlu: Yavuz Alp Karayer).</li>
+            <li><strong>Ocak–Şubat 2027:</strong> Etiketli Türkçe test setinin 300+ örneğe çıkarılması, QR kod (quishing) ve ekran görüntüsü OCR modüllerinin geliştirilmesi (Sorumlu: Yavuz Alp Karayer).</li>
             <li><strong>Mart 2027:</strong> Hafif Türkçe NLP model entegrasyonu, kullanıcı geri bildirim akışı ve Chrome Web Mağazası beta yayını.</li>
             <li><strong>Nisan–Mayıs 2027:</strong> 30–50 bireysel kullanıcı ve 2–3 KOBİ ile kapalı pilot uygulama, doğruluk ölçümleri ve KOBİ yönetim ekranının hazırlanması.</li>
             <li><strong>Haziran 2027:</strong> Bireysel freemium yayın ve ilk kurumsal pilot anlaşmaları. Dönem sonunda pilot ortamda doğrulanmış, pazara çıkmaya hazır ürün seviyesine ulaşılması hedeflenmektedir.</li>
