@@ -97,7 +97,10 @@ python -m tests.test_engine
 | :--- | :--- | :--- |
 | `GET` | `/api/v1/health` | Servis durumu ve sıfır veri saklama bilgisi |
 | `POST` | `/api/v1/mask` | Metindeki hassas kişisel verileri KVKK uyumlu maskeler |
-| `POST` | `/api/v1/analyze` | URL ve/veya Türkçe metin için çok katmanlı risk raporu üretir |
+| `POST` | `/api/v1/analyze` | URL ve/veya Türkçe metin için çok katmanlı risk raporu üretir (`enable_live_checks` destekli) |
+| `POST` | `/api/v1/report` | KVKK uyumlu anonim oltalama ihbarı ve USOM ihbar yönlendirmesi |
+| `POST` | `/api/v1/usom/sync` | Resmi USOM zararlı alan adı listesini senkronize eder |
+| `GET` | `/api/v1/intel/check` | Alan adı için canlı USOM, RDAP domain yaşı ve SSL kontrolü yapar |
 
 ---
 

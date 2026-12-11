@@ -247,11 +247,12 @@ document.querySelectorAll(".sample-btn").forEach((btn) => {
 document.getElementById("analyzeBtn").addEventListener("click", async () => {
   const url = document.getElementById("urlInput").value.trim();
   const text = document.getElementById("textInput").value.trim();
+  const enable_live_checks = Boolean(document.getElementById("liveChecksToggle")?.checked);
   if (!url && !text) {
     alert("Lütfen analiz için bir bağlantı (URL) veya metin girin.");
     return;
   }
-  const report = await runAnalysis({ url, text });
+  const report = await runAnalysis({ url, text, enable_live_checks });
   renderReport(report);
 });
 

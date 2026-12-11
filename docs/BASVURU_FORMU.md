@@ -9,14 +9,14 @@
 
 - **Proje Adı:** GüvenLink
 - **Proje Teması:** Siber Güvenlik ve Dijital Güven
-- **Proje Odak Uygulama Alanı:** Yapay Zekâ Destekli Oltalama (Phishing) ve Sosyal Mühendislik Koruması
+- **Proje Odak Uygulama Alanı:** Dijital güven, veri gizliliği ve mahremiyet odaklı çözümler
 - **Proje Sahibi / Ekip:** `[Adınız Soyadınız]` (Bireysel Başvuru)
 
 ---
 
 ## 1. EKİP YAPISI VE YETKİNLİKLER *(Azami 1200 Karakter)*
 
-Proje, bireysel girişimci `[Adınız Soyadınız]` tarafından yürütülmektedir. Proje sahibi; C++ ve MATLAB temelli güçlü algoritma geliştirme, sayısal analiz ve yazılım mühendisliği yetkinliğine sahiptir. GüvenLink kapsamında mimari tasarım, çekirdek analiz motorlarının (KVKK maskeleme, URL/typosquatting ve Türkçe sosyal mühendislik NLP) kodlanması, web arayüzü, tarayıcı eklentisi ve ürün yönetimi sorumluluklarını üstlenmektedir.
+Proje, bireysel girişimci `[Adınız Soyadınız]` tarafından yürütülmektedir. Proje sahibi; algoritma geliştirme, sayısal analiz ve yazılım mühendisliği yetkinliğine sahiptir. GüvenLink kapsamında mimari tasarım, çekirdek analiz motorlarının (KVKK maskeleme, URL/typosquatting ve Türkçe sosyal mühendislik NLP) Python (FastAPI) ve JavaScript ile kodlanması, web arayüzü, tarayıcı eklentisi ve ürün yönetimi sorumluluklarını üstlenmektedir.
 
 Projeye haftada 20–25 saat düzenli zaman ayrılmaktadır. Ekipte eksik olan yetkinlikler; kurumsal siber güvenlik satışı (B2B iş geliştirme), KVKK/bilişim hukuku danışmanlığı ve ileri düzey kullanıcı arayüzü tasarımıdır. Bu alanlarda programın sunacağı mentorluk ağı, üniversite/teknopark danışmanları ve siber güvenlik topluluklarından dış destek alınması planlanmaktadır. MVP sonrası ilk pilot aşamasında bir UI/UX tasarımcısı ve bir iş geliştirme uzmanının ekibe dahil edilmesi hedeflenmektedir.
 
@@ -90,7 +90,7 @@ Hedef coğrafya ilk aşamada Türkiye, ikinci aşamada Türkçe/bölgesel (MENA 
 - **SOM (İlk 24 Ay Erişilebilir Pazar):** İlk yıl 10.000+ ücretsiz tarayıcı eklentisi kullanıcısı, %3–5 dönüşümle 300–500 bireysel Pro abone ve 30–50 KOBİ/kurumsal müşteri hedeflenmektedir.
 
 **Rekabet Analizi ve Üstünlükler:**
-Doğrudan rakipler; Google Safe Browsing, Netcraft, PhishTank, VirusTotal ve kurumsal e-posta güvenlik sağlayıcılarıdır. Dolaylı rakipler ise antivirüs yazılımları ve genel amaçlı yapay zekâ sohbet araçlarıdır. GüvenLink'in üstünlükleri: (1) Türkçe sosyal mühendislik diline ve yerel kurum/banka ekosistemine özel sıfır-gün tespit, (2) KVKK uyumlu analiz öncesi otomatik veri maskeleme, (3) son kullanıcıya yönelik sade Türkçe açıklanabilir rapor ve KOBİ bütçesine uygun fiyatlama.
+Küresel rakipler Google Safe Browsing, Netcraft ve VirusTotal; Türkiye'deki rakipler ise kurumsal ölçekte çalışan Keepnet Labs ve Phishup, yalnızca kara listeye bakan USOM eklentileri (USOM URL Blocker vb.) ve tekil tarayıcı eklentileridir (Alparslan, WebShield). Keepnet ve Phishup yüksek bütçeli büyük kurumlara odaklanırken, USOM eklentileri yeni açılan sıfır-gün siteleri kaçırmaktadır. GüvenLink ise Türkiye'de ilk kez şu 4 bileşeni tek çatıda birleştirir: (1) sıfır-gün yerel marka taklidi + otomatik tarayıcı uyarı bandı, (2) Türkçe SMS/e-posta sosyal mühendislik NLP analizi, (3) analiz öncesi KVKK kişisel veri maskeleme, (4) tek tıkla USOM'a (`usom.gov.tr/ihbar`) resmi ihbar ve açık REST API.
 
 **İş ve Gelir Modeli:**
 - **B2C Freemium:** Temel web ve tarayıcı eklentisi ücretsiz; Pro paket (anlık koruma, aile koruması, gelişmiş analiz) aylık düşük abonelik ücreti.
@@ -109,9 +109,9 @@ GüvenLink, fikir aşamasını geçmiş olup **çalışan bir MVP (Minimum Uygul
 - KVKK kişisel veri maskeleme modülü (TCKN checksum, Luhn kart kontrolü, IBAN, GSM, e-posta),
 - 25+ yerel kurum/banka veritabanlı URL, typosquatting ve homograph analiz motoru,
 - 7 kategorili Türkçe sosyal mühendislik NLP motoru ve açıklanabilir karar katmanı,
-- FastAPI REST API (`/api/v1/analyze`, `/api/v1/mask`, `/api/v1/health`, `/docs`),
-- Canlı demo ve dahili benchmark sekmesine sahip web arayüzü,
-- Aktif sekmeyi yerel olarak analiz eden Chrome/Edge Manifest V3 tarayıcı eklentisi.
+- FastAPI REST API (`/api/v1/analyze`, `/api/v1/mask`, `/api/v1/report`, `/api/v1/health`, `/docs`),
+- Canlı demo, USOM'a tek tıkla resmi ihbar ve dahili benchmark sekmesine sahip web arayüzü,
+- Riskli sitelerde eklentiye tıklamadan otomatik uyarı bandı ve tek tıkla USOM ihbarı sunan Chrome/Edge Manifest V3 eklentisi (`v1.2.0`).
 
 Henüz tamamlanmayan ve sonraki fazda eklenecek özellikler; canlı WHOIS/SSL/yönlendirme analizi, ekran görüntüsü/OCR tabanlı sahte arayüz tespiti ve ince ayarlı Türkçe dil modeli entegrasyonudur.
 

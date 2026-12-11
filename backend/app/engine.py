@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 
 from .kvkk_masker import MaskResult, mask_sensitive_data
 from .nlp_analyzer import NlpAnalysisResult, analyze_turkish_text
+from .threat_intel import run_live_threat_intel
 from .url_analyzer import UrlAnalysisResult, analyze_url, extract_urls
 
 
@@ -63,9 +64,14 @@ def _build_actions(risk_code: str, has_urls: bool, matched_brands: List[str]) ->
     ]
 
 
-def analyze_submission(text: Optional[str] = None, url: Optional[str] = None) -> AnalysisReport:
+def analyze_submission(
+    text: Optional[str] = None,
+    url: Optional[str] = None,
+    enable_live_checks: bool = False,
+) -> AnalysisReport:
     """
     Kullanıcıdan gelen metin (SMS/e-posta) ve/veya URL girdisini uçtan uca analiz eder.
+    enable_live_checks=True ise resmi USOM listesi, RDAP domain yaşı ve SSL kontrolü de eklenir.
     """
     t0 = time.perf_counter()
 
@@ -85,6 +91,15 @@ def analyze_submission(text: Optional[str] = None, url: Optional[str] = None) ->
             urls_to_check.append(extracted)
 
     url_analyses: List[UrlAnalysisResult] = [analyze_url(u) for u in urls_to_check]
+
+    # 2b. İsteğe bağlı Canlı Tehdit İstihbaratı (USOM + RDAP Domain Yaşı + SSL)
+    if enable_live_checks:
+        for ua in url_analyses:
+            if ua.hostname and not ua.is_official_tr_brand:
+                intel = run_live_threat_intel(ua.hostname)
+                if intel.findings:
+                    ua.findings.extend(intel.findings)
+                    ua.score = min(100, ua.score + intel.score_delta)
 
     # 3. Türkçe Sosyal Mühendislik NLP analizi (sadece metin varsa)
     nlp_result: NlpAnalysisResult = analyze_turkish_text(safe_text) if safe_text else NlpAnalysisResult(score=0)

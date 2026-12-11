@@ -13,6 +13,16 @@ from pathlib import Path
 
 from app.engine import analyze_submission
 from app.kvkk_masker import mask_sensitive_data
+from app.threat_intel import UsomFeedClient
+
+
+def test_usom_feed_matching(tmp_path):
+    cache = tmp_path / "usom_test.txt"
+    cache.write_text("sahte-edevlet-ornek.xyz\nhttps://dolandirici-kargo.top/odeme\n", encoding="utf-8")
+    client = UsomFeedClient(cache_path=cache, ttl_seconds=3600)
+    assert client.is_listed("sahte-edevlet-ornek.xyz") is True
+    assert client.is_listed("giris.dolandirici-kargo.top") is True
+    assert client.is_listed("turkiye.gov.tr") is False
 
 
 def test_kvkk_masking():

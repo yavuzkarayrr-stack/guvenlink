@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 
 from .engine import analyze_submission
 from .kvkk_masker import mask_sensitive_data
+from .threat_intel import run_live_threat_intel, usom_client
 
 app = FastAPI(
     title="GüvenLink API",
@@ -50,6 +51,10 @@ class AnalyzeRequest(BaseModel):
         default=None,
         max_length=2048,
         description="Doğrudan analiz edilecek bağlantı (URL).",
+    )
+    enable_live_checks: bool = Field(
+        default=False,
+        description="True ise resmi USOM kara listesi, RDAP alan adı yaşı ve SSL sertifika kontrolü de çalıştırılır.",
     )
 
 
@@ -108,8 +113,27 @@ def analyze_endpoint(payload: AnalyzeRequest):
             status_code=400,
             detail="Analiz için en az bir 'text' veya 'url' alanı sağlanmalıdır.",
         )
-    report = analyze_submission(text=payload.text, url=payload.url)
+    report = analyze_submission(
+        text=payload.text,
+        url=payload.url,
+        enable_live_checks=payload.enable_live_checks,
+    )
     return asdict(report)
+
+
+@app.post("/api/v1/usom/sync", tags=["Tehdit İstihbaratı"])
+def sync_usom_feed():
+    """USOM resmi zararlı alan adı listesini güncelleyip önbelleğe alır."""
+    return usom_client.sync(force=True)
+
+
+@app.get("/api/v1/intel/check", tags=["Tehdit İstihbaratı"])
+def live_intel_endpoint(hostname: str):
+    """Tek bir alan adı için canlı USOM, RDAP domain yaşı ve SSL kontrolü yapar."""
+    cleaned = hostname.strip().lower().replace("https://", "").replace("http://", "").split("/")[0]
+    if not cleaned:
+        raise HTTPException(status_code=400, detail="Geçerli bir hostname giriniz.")
+    return asdict(run_live_threat_intel(cleaned))
 
 
 # Frontend statik dosyalarını sun (varsa)
