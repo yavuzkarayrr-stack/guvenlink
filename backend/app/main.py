@@ -80,7 +80,7 @@ def report_phishing_endpoint(payload: PhishingReportRequest):
         "reported_url": payload.url,
         "risk_score": payload.risk_score,
         "sanitized_reason": safe_reason,
-        "official_usom_portal": "https://www.usom.gov.tr/ihbar",
+        "official_usom_portal": "https://siberguvenlik.gov.tr/ihbar",
         "personal_data_retained": False,
     }
 

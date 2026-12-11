@@ -161,8 +161,8 @@
       navigator.clipboard.writeText(reportPayload).catch(() => {});
     }
     const btn = shadow.getElementById("glReportBtn");
-    btn.textContent = "Kopyalandı → USOM Açılıyor";
-    window.open("https://www.usom.gov.tr/ihbar", "_blank", "noopener,noreferrer");
+    btn.textContent = "Kopyalandı → İhbar Sayfası Açılıyor";
+    window.open("https://siberguvenlik.gov.tr/ihbar", "_blank", "noopener,noreferrer");
   });
 
   shadow.getElementById("glCloseBtn").addEventListener("click", () => {

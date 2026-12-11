@@ -276,8 +276,8 @@ document.getElementById("webUsomBtn").addEventListener("click", () => {
     navigator.clipboard.writeText(payload).catch(() => {});
   }
   document.getElementById("reportStatus").textContent =
-    "İhbar bilgileri panoya kopyalandı — resmi USOM ihbar sayfası yeni sekmede açıldı.";
-  window.open("https://www.usom.gov.tr/ihbar", "_blank", "noopener,noreferrer");
+    "İhbar bilgileri panoya kopyalandı — Siber Güvenlik Başkanlığı (USOM) ihbar formu yeni sekmede açıldı.";
+  window.open("https://siberguvenlik.gov.tr/ihbar", "_blank", "noopener,noreferrer");
 });
 
 detectApi();

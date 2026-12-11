@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       navigator.clipboard.writeText(lastReportPayload).catch(() => {});
     }
     const btn = document.getElementById("usomReportBtn");
-    btn.textContent = "Bilgiler Kopyalandı → USOM Açılıyor...";
-    window.open("https://www.usom.gov.tr/ihbar", "_blank", "noopener,noreferrer");
+    btn.textContent = "Bilgiler Kopyalandı → İhbar Formu Açılıyor...";
+    window.open("https://siberguvenlik.gov.tr/ihbar", "_blank", "noopener,noreferrer");
   });
 });
